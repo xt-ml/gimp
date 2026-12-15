@@ -1,33 +1,106 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "site": {
-    "title": "ShadowClaw Template",
-    "description": "Published with ShadowClaw",
-    "themeColor": "#121212",
-    "lang": "en"
+    "title": "GIMP",
+    "description": "GIMP running in a browser-based ShadowClaw WebVM kiosk.",
+    "themeColor": "#1c1612",
+    "lang": "en-US"
   },
   "branding": {
-    "titleText": "ShadowClaw Template",
-    "siteUrl": "https://xt-ml.github.io/shadow-claw-template/",
-    "repoUrl": "https://github.com/xt-ml/shadow-claw-template",
-    "repoLabel": "ShadowClaw Template on GitHub",
+    "titleText": "GIMP",
+    "siteUrl": "https://xt-ml.github.io/gimp/",
     "faviconPath": "assets/icons/favicon.svg",
     "appleTouchIconPath": "assets/icons/180.png",
     "notFoundPath": "404.html",
-    "logoSlotHtml": "<svg class=\"header-title-logo\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#111827\"/><path d=\"M16 6 L26 12 L16 18 L6 12 Z\" fill=\"#3b82f6\"/><path d=\"M6 12 L16 18 L16 26 L6 20 Z\" fill=\"#1d4ed8\"/><path d=\"M16 18 L26 12 L26 20 L16 26 Z\" fill=\"#1e40af\"/></svg>"
+    "logoSlotHtml": "<svg class=\"header-title-logo\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -960 960 960\" fill=\"#e3e3e3\"><path d=\"M360-400h400L622-580l-92 120-62-80-108 140Zm-40 160q-33 0-56.5-23.5T240-320v-480q0-33 23.5-56.5T320-880h480q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H320Zm0-80h480v-480H320v480ZM160-80q-33 0-56.5-23.5T80-160v-560h80v560h560v80H160Zm160-720v480-480Z\"/></svg>"
   },
   "pwa": {
-    "manifestPath": "manifest.json"
+    "id": "/gimp/",
+    "scope": "/gimp/",
+    "name": "GIMP",
+    "shortName": "GIMP",
+    "startUrl": "/gimp/",
+    "manifestPath": "manifest.json",
+    "backgroundColor": "#1c1612",
+    "themeColor": "#1c1612",
+    "screenshots": []
   },
+  "theme": {
+    "stylesheet": "pages/main/theme.css"
+  },
+  "sitemapPath": "sitemap.xml",
   "assets": ["assets"],
-  "sidebar": {
-    "pagesHidden": false,
-    "chatHidden": false,
-    "tasksHidden": false,
-    "filesHidden": false,
-    "defaultPage": "pages"
-  },
   "settings": {
-    "defaultToolsProfile": "__builtin_default"
+    "assistantName": "GIMP",
+    "defaultToolsProfile": "none"
+  },
+  "enabledTools": [
+    "vm_status",
+    "x11_list_windows",
+    "x11_wait_for_window",
+    "x11_screenshot",
+    "x11_interact",
+    "terminal_read",
+    "terminal_send"
+  ],
+  "pages": {
+    "sortOrder": "asc",
+    "defaultPinnedPage": "/pages/main/index.html"
+  },
+  "webvm": {
+    "enabled": true,
+    "mode": "kiosk",
+    "policy": "enforce",
+    "runtime": {
+      "engine": "unkernel",
+      "bootMode": "eager",
+      "memoryMiB": "auto",
+      "offlineCache": "auto"
+    },
+    "storage": {
+      "dataDiskMode": "persistent",
+      "diskNamespace": "gimp",
+      "workspaceSync": "off"
+    },
+    "network": {
+      "provision": {
+        "internetAccess": true,
+        "netMode": "packages"
+      },
+      "runtime": {
+        "internetAccess": false,
+        "netMode": "off"
+      }
+    },
+    "display": {
+      "x11": true,
+      "x11Transport": "tcp",
+      "x11Backdrop": false,
+      "keyboard": {
+        "virtualKeyboard": "auto",
+        "showToggleButton": "auto",
+        "showToolbar": "auto"
+      }
+    },
+    "audio": {
+      "enabled": true
+    },
+    "kiosk": {
+      "surface": "x11",
+      "chrome": "frameless",
+      "titlebar": {
+        "mode": "hidden",
+        "autoHide": true,
+        "autoHideDelayMs": 3000,
+        "revealOn": "click",
+        "buttons": ["keyboard", "audio", "maximize", "fullscreen", "exit"]
+      },
+      "readyWhen": "x11-window",
+      "loadingTitle": "Starting GIMP",
+      "loadingSubtitle": "Preparing GIMP in your browser. The first start may take several minutes.",
+      "allowExit": true,
+      "exposeWebMcp": true
+    },
+    "recipes": ["./.well-known/recipes/gimp.recipe.json"]
   }
 }
