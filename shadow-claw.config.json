@@ -100,7 +100,7 @@
       },
       "readyWhen": "x11-window",
       "loadingTitle": "Starting GIMP",
-      "loadingSubtitle": "Preparing GIMP in your browser. The first start may take several minutes.",
+      "loadingSubtitle": "Preparing GIMP. The first start may take several minutes.",
       "allowExit": true,
       "exposeWebMcp": true
     },
