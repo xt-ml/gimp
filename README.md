@@ -1,4 +1,4 @@
-# GIMP WebVM kiosk
+# [GIMP WebVM kiosk](https://xt-ml.github.io/gimp/)
 
 [![ShadowClaw](https://img.shields.io/badge/Github-xt--ml%2Fshadow--claw-red.svg)](https://github.com/xt-ml/shadow-claw)
 [![gimp](https://img.shields.io/badge/Github-xt--ml%2Fgimp-orange.svg)](https://github.com/xt-ml/gimp)
